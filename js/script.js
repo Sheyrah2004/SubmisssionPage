@@ -12,20 +12,10 @@
   "use strict";
 
   // ---- Photo configuration ----
-  // Photos are loaded from js/photos.js (window.PHOTO_DATA) as base64
-  // data URIs so the site is self-contained. If you upload the JPEGs
-  // as separate files (images/photo1.jpg, images/photo2.jpg), replace
-  // this block with:
-  //   const photos = [
-  //     { src: "images/photo1.jpg", label: "Photo 1", alt: "..." },
-  //     { src: "images/photo2.jpg", label: "Photo 2", alt: "..." }
-  //   ];
-  const photos = (window.PHOTO_DATA && window.PHOTO_DATA.length)
-    ? window.PHOTO_DATA
-    : [
-        { src: "images/photo1.jpg", label: "Photo 1", alt: "AMUTUHAIRE SHEILLAH - Photo 1" },
-        { src: "images/photo2.jpg", label: "Photo 2", alt: "AMUTUHAIRE SHEILLAH - Photo 2" }
-      ];
+  const photos = [
+    { src: "js/photo-1.jpeg", label: "Photo 1", alt: "AMUTUHAIRE SHEILLAH - Photo 1" },
+    { src: "js/photo-2.jpeg", label: "Photo 2", alt: "AMUTUHAIRE SHEILLAH - Photo 2" }
+  ];
 
   let currentIndex = 0;
 
@@ -44,30 +34,26 @@
     // small fade animation while swapping
     photoEl.classList.add("swapping");
 
-    // For data URIs the image is already loaded; for file URLs we preload.
-    if (data.src.indexOf("data:") === 0) {
-      photoEl.src = data.src;
-      photoEl.alt = data.alt;
-      if (badgeEl) { badgeEl.textContent = data.label; }
-      setTimeout(function () {
-        photoEl.classList.remove("swapping");
-      }, 120);
-      return;
-    }
-
+    // preload the next image, then swap
     const img = new Image();
     img.onload = function () {
       photoEl.src = data.src;
       photoEl.alt = data.alt;
-      if (badgeEl) { badgeEl.textContent = data.label; }
+      if (badgeEl) {
+        badgeEl.textContent = data.label;
+      }
+      // bring it back
       setTimeout(function () {
         photoEl.classList.remove("swapping");
       }, 120);
     };
     img.onerror = function () {
+      // fallback: just set src directly if preload fails
       photoEl.src = data.src;
       photoEl.alt = data.alt;
-      if (badgeEl) { badgeEl.textContent = data.label; }
+      if (badgeEl) {
+        badgeEl.textContent = data.label;
+      }
       photoEl.classList.remove("swapping");
     };
     img.src = data.src;
