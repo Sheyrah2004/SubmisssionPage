@@ -52,11 +52,11 @@
 
               <h2 class="section-heading mb-3">My Photo</h2>
 
-              <!-- Switchable photo -->
+              <!-- Switchable photo (src set by JS on load) -->
               <div class="photo-wrapper">
                 <img
                   id="profilePhoto"
-                  src="images/photo1.jpg"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
                   alt="AMUTUHAIRE SHEILLAH - Photo 1"
                   class="profile-photo"
                 />
@@ -200,9 +200,6 @@
               <h2 class="links-heading">
                 <i class="bi bi-upload"></i> This Project Submission Page
               </h2>
-              <p class="text-muted mb-2">
-                Host this page on GitHub Pages and add the link here.
-              </p>
               <ul class="link-list list-unstyled mb-0">
                 <li>
                   <span class="link-tag"><i class="bi bi-github"></i> GitHub Pages</span>
@@ -241,6 +238,9 @@
     integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
     crossorigin="anonymous"
   ></script>
+
+  <!-- Photo data (base64 data URIs) - must load before script.js -->
+  <script src="js/photos.js"></script>
 
   <!-- External custom JS -->
   <script src="js/script.js"></script>
